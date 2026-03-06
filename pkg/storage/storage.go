@@ -34,7 +34,7 @@ func (s *InMemoryStorage) Get(ctx context.Context, id string) (*model.Paste, err
 		return val, nil
 	}
 
-	return nil, fmt.Errorf("Paste not found")
+	return nil, NewNotFoundError("Paste not found")
 }
 func (s *InMemoryStorage) Add(ctx context.Context, paste model.Paste) (string, error) {
 	id := uuid.NewString()
@@ -48,7 +48,7 @@ func (s *InMemoryStorage) Delete(ctx context.Context, id string) error {
 		return nil
 	}
 
-	return fmt.Errorf("Paste not found")
+	return NewNotFoundError("Paste not found")
 }
 
 func (s *InMemoryStorage) GetExpired(ctx context.Context) ([]*model.Paste, error) {

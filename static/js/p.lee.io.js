@@ -57,16 +57,14 @@ var wordWrap = false;
 function setWordWrap(enabled) {
     wordWrap = enabled;
     editor.setOption("lineWrapping", wordWrap);
-    var url = new URL(window.location.href);
     if (wordWrap) {
-        url.searchParams.set('wrap', '1');
+        HashParameters.set("wrap", null);
     } else {
-        url.searchParams.delete('wrap');
+        HashParameters.unset("wrap");
     }
-    history.replaceState(null, null, url.toString());
 }
 
-if (new URLSearchParams(window.location.search).has('wrap')) {
+if (HashParameters.get("wrap") !== undefined) {
     setWordWrap(true);
 }
 
@@ -172,7 +170,7 @@ function addPaste() {
             toastr.error(msg, null, {timeOut: 2000, extendedTimeOut: 1000});
         },
         success: function(data, textStatus, jqXHR) {
-            history.pushState(null, null, "/"+data.id + (wordWrap ? '?wrap=1' : ''));
+            history.pushState(null, null, "/"+data.id);
             HashParameters.set("encryptionKey", encryptionKey);
 
             btnViewRawLink.href = '/raw/'+data.id+'#encryptionKey='+encryptionKey

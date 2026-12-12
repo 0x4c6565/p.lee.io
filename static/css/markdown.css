@@ -1,0 +1,146 @@
+.preview {
+    --preview-bg: #fff;
+    --preview-fg: #24292f;
+    --preview-muted: #57606a;
+    --preview-border: #d0d7de;
+    --preview-subtle: #f3f4f6;
+    --preview-link: #0969da;
+    --callout-note: #0969da;
+    --callout-tip: #1a7f37;
+    --callout-important: #8250df;
+    --callout-warning: #9a6700;
+    --callout-caution: #d1242f;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10; /* above the editor, below the navbar */
+    overflow: auto;
+    outline: none;
+    background-color: var(--preview-bg);
+    color: var(--preview-fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+.preview-dark {
+    --preview-bg: #0d0d0d;
+    --preview-fg: #e0e0e0;
+    --preview-muted: #a0a0a0;
+    --preview-border: #3a3a3a;
+    --preview-subtle: #242424;
+    --preview-link: #6cb0ff;
+    --callout-note: #4493f8;
+    --callout-tip: #3fb950;
+    --callout-important: #ab7df8;
+    --callout-warning: #d29922;
+    --callout-caution: #f85149;
+
+    color-scheme: dark;
+}
+
+.preview-content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px;
+}
+.preview-content > :first-child { margin-top: 0; }
+.preview-content > :last-child { margin-bottom: 0; }
+
+.preview a, .preview a:hover { color: var(--preview-link); }
+.preview a[href]:hover { text-decoration: underline; }
+
+.preview h1, .preview h2, .preview h3, .preview h4, .preview h5, .preview h6 {
+    margin: 24px 0 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.preview h1 { font-size: 2em; }
+.preview h2 { font-size: 1.5em; }
+.preview h3 { font-size: 1.25em; }
+.preview h4 { font-size: 1em; }
+.preview h5 { font-size: .875em; }
+.preview h6 { font-size: .85em; color: var(--preview-muted); }
+.preview h1, .preview h2 {
+    padding-bottom: .3em;
+    border-bottom: 1px solid var(--preview-border);
+}
+
+.preview p, .preview ul, .preview ol, .preview dl, .preview table, .preview pre, .preview blockquote, .preview details {
+    margin: 0 0 16px;
+}
+.preview ul, .preview ol { padding-left: 2em; }
+.preview li ul, .preview li ol { margin-bottom: 0; }
+.preview li + li { margin-top: .25em; }
+.preview li > p { margin-top: 16px; }
+.preview li:has(> input[type="checkbox"]), .preview li:has(> p > input[type="checkbox"]) { list-style: none; }
+.preview li > input[type="checkbox"], .preview li > p > input[type="checkbox"] { margin: 0 .4em 0 -1.4em; }
+
+.preview blockquote {
+    padding: 0 1em;
+    color: var(--preview-muted);
+    border-left: .25em solid var(--preview-border);
+}
+.preview blockquote > :last-child { margin-bottom: 0; }
+
+.preview .callout {
+    padding: 8px 1em;
+    color: inherit;
+    border-left-color: var(--callout-color);
+}
+.preview .callout-title {
+    margin-bottom: 8px;
+    color: var(--callout-color);
+    font-weight: 600;
+}
+.preview .callout-note { --callout-color: var(--callout-note); }
+.preview .callout-tip { --callout-color: var(--callout-tip); }
+.preview .callout-important { --callout-color: var(--callout-important); }
+.preview .callout-warning { --callout-color: var(--callout-warning); }
+.preview .callout-caution { --callout-color: var(--callout-caution); }
+
+.preview hr {
+    height: 1px;
+    margin: 24px 0;
+    border: 0;
+    background-color: var(--preview-border);
+}
+.preview img { max-width: 100%; }
+.preview summary { cursor: pointer; }
+
+.preview table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: auto;
+    border-collapse: collapse;
+}
+.preview th, .preview td {
+    padding: 6px 13px;
+    border: 1px solid var(--preview-border);
+}
+.preview th { font-weight: 600; }
+.preview tbody tr:nth-child(even) { background-color: var(--preview-subtle); }
+
+.preview code, .preview pre, .preview kbd, .preview samp {
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+}
+.preview :not(pre) > code, .preview kbd {
+    padding: .2em .4em;
+    border-radius: 4px;
+    background-color: var(--preview-subtle);
+}
+.preview pre {
+    padding: 16px;
+    overflow: auto;
+    border-radius: 6px;
+    background-color: #f3f4f6;
+    color: #000;
+    tab-size: 4;
+}
+/* Same approach as .CodeMirror-dark, so highlighting matches the editor */
+.preview-dark pre { filter: invert(0.95); }

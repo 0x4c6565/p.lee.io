@@ -2,7 +2,8 @@
 
 toastr.options = {
   "positionClass": "toast-bottom-right",
-  "newestOnTop": false
+  "newestOnTop": false,
+  "escapeHtml": true
 }
 
 //-- Editor --//

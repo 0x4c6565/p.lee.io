@@ -53,11 +53,25 @@ if (window.matchMedia) {
 }
 
 var wordWrap = false;
+
+function setWordWrap(enabled) {
+    wordWrap = enabled;
+    editor.setOption("lineWrapping", wordWrap);
+    if (wordWrap) {
+        HashParameters.set("wrap", null);
+    } else {
+        HashParameters.unset("wrap");
+    }
+}
+
+if (HashParameters.get("wrap") !== undefined) {
+    setWordWrap(true);
+}
+
 document.addEventListener('keydown', function (e) {
     if (e.altKey && e.keyCode == 90) {
         e.preventDefault();
-        wordWrap = (wordWrap == true) ? false : true;
-        editor.setOption("lineWrapping", wordWrap);
+        setWordWrap(!wordWrap);
     }
 });
 

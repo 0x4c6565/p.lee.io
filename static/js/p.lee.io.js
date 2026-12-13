@@ -21,6 +21,9 @@ var editor = CodeMirror.fromTextArea(pasteContent, {
     mode: "text/plain"
 });
 
+var preview = document.getElementById("preview");
+var previewContent = document.getElementById("preview-content");
+
 editor.setOption("fullScreen", true);
 editor.focus();
 
@@ -32,6 +35,7 @@ function setDarkMode() {
     for (var i = 0; i < x.length; i++) {
         addClass(x[i], "CodeMirror-dark");
     }
+    addClass(preview, "preview-dark");
 }
 
 if (HashParameters.get("dark") !== undefined) {
@@ -85,7 +89,9 @@ setBodyPadding();
 
 function setBodyPadding() {
     var style = p.currentStyle || window.getComputedStyle(p);
-    document.getElementsByClassName("CodeMirror-fullscreen")[0].style.marginTop = (parseInt(style.height, 10))+'px';
+    var height = (parseInt(style.height, 10))+'px';
+    document.getElementsByClassName("CodeMirror-fullscreen")[0].style.marginTop = height;
+    preview.style.top = height;
 }
 
 window.onresize = function(e) {
@@ -134,6 +140,11 @@ function setEditorSyntax() {
 inputSyntax.onchange = function() {
     setEditorSyntax();
     setPrettifyButton();
+    setPreviewButton();
+
+    if (!isMarkdown() && isPreviewing()) {
+        hidePreview();
+    }
 }
 
 
@@ -173,6 +184,7 @@ function addPaste() {
         success: function(data, textStatus, jqXHR) {
             history.pushState(null, null, "/"+data.id);
             HashParameters.set("encryptionKey", encryptionKey);
+            syncViewParameter();
 
             btnViewRawLink.href = '/raw/'+data.id+'#encryptionKey='+encryptionKey
             removeClass(btnViewRaw, 'hidden');
@@ -189,6 +201,8 @@ function invokeGetPaste() {
     var idMatch = window.location.pathname.match(/([a-zA-Z0-9-]+)/);
     if (idMatch != null) {
         getPaste(idMatch[1]);
+    } else {
+        syncViewParameter();
     }
 }
 
@@ -228,6 +242,14 @@ function getPaste(id) {
 
             btnViewRawLink.href = '/raw/'+id+((encryptionKey != null) ? '#encryptionKey='+encryptionKey : '');
             removeClass(btnViewRaw, 'hidden');
+
+            setPreviewButton();
+            if (isMarkdown() && HashParameters.get("view") === "preview") {
+                showPreview();
+            } else if (isPreviewing()) {
+                hidePreview();
+            }
+            syncViewParameter();
         }
     });
     toastr.clear(infoToast, { force: true });
@@ -363,6 +385,79 @@ function prettifyCss() {
 btnPrettify.onclick = function() {
     doPrettify();
 }
+
+
+//-- Markdown preview --//
+
+var btnPreview = document.getElementById("btn-preview");
+
+function isMarkdown() {
+    return getSyntax() === 'text/x-markdown';
+}
+
+function isPreviewing() {
+    return !hasClass(preview, 'hidden');
+}
+
+function setPreviewButton() {
+    if (isMarkdown()) {
+        removeClass(btnPreview, 'hidden');
+    } else {
+        addClass(btnPreview, 'hidden');
+    }
+
+    // The navbar may have wrapped
+    setBodyPadding();
+}
+
+// Makes the URL match what is on screen, so that it can be shared
+function syncViewParameter() {
+    if (isPreviewing()) {
+        HashParameters.set("view", "preview");
+    } else if (HashParameters.get("view") !== undefined) {
+        HashParameters.unset("view");
+    }
+}
+
+function showPreview() {
+    try {
+        MarkdownRenderer.render(editor.getValue(), previewContent);
+    } catch(e) {
+        toastr.error('Failed to render: '+e.toString(), null, {timeOut: 2000, extendedTimeOut: 1000});
+        return;
+    }
+
+    // Hide with visibility so that the editor can't take input, but keeps its
+    // layout and scroll position
+    editor.getWrapperElement().style.visibility = 'hidden';
+    removeClass(preview, 'hidden');
+    preview.scrollTop = 0;
+    preview.focus();
+
+    btnPreview.textContent = 'Edit';
+    syncViewParameter();
+}
+
+function hidePreview() {
+    addClass(preview, 'hidden');
+    previewContent.replaceChildren();
+    editor.getWrapperElement().style.visibility = '';
+    editor.refresh();
+    editor.focus();
+
+    btnPreview.textContent = 'Preview';
+    syncViewParameter();
+}
+
+btnPreview.onclick = function() {
+    if (isPreviewing()) {
+        hidePreview();
+    } else {
+        showPreview();
+    }
+}
+
+preview.addEventListener('click', MarkdownRenderer.handleAnchorClick);
 
 
 //-- Markers --//

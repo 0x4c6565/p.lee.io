@@ -36,7 +36,8 @@ var HashParameters = {
             paramArray.push(paramStr);
         });
 
-        window.location.hash = "#"+paramArray.join('&');
+        // Replace rather than push, so changing a parameter doesn't add a history entry
+        history.replaceState(history.state, '', "#"+paramArray.join('&'));
     }
 };
 

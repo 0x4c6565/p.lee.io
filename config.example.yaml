@@ -58,7 +58,9 @@ syntax:
 - label: "MSSQL"
   syntax: "text/x-mssql"
 - label: "Nginx"
-  syntax: "text/nginx"
+  syntax: "text/x-nginx-conf"
+  aliases:
+  - "text/nginx"
 - label: "Objective C"
   syntax: "text/x-objectivec"
 - label: "Perl"
